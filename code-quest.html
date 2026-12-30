@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lawrence's Code Quest</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef1fb;--card:#fff;--ink:#17183b;--dim:#555a80;--line:#d5d9ee;--accent:#4b3df5;--on:#fff}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#12132b;--card:#1d1f40;--ink:#eef0ff;--dim:#aab0d6;--line:#343766;--accent:#a49bff;--on:#12132b}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+main{max-width:720px;margin:auto;padding:24px 16px 110px}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1}
+h1{font-size:clamp(2.2rem,9vw,3.4rem);margin:0 0 10px}h2{font-size:1.6rem;margin:22px 0 12px}
+p{color:var(--dim)}
+button,input{font:inherit;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:12px 14px}
+button{cursor:pointer}button:hover:enabled{border-color:var(--accent)}button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+input{width:100%;margin:6px 0}
+.list button{display:block;width:100%;text-align:left;margin:10px 0}
+.topic{background:var(--card);border-left:8px solid var(--c);border-radius:6px 16px 16px 6px;padding:14px;margin:14px 0}
+.topic h3{margin:0;font:800 1.35rem "Bricolage Grotesque",system-ui,sans-serif}
+.topic p{margin:4px 0 10px}
+.row,.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips{flex-wrap:nowrap;overflow-x:auto;padding:4px 2px}.chips button{white-space:nowrap}
+.on,.go{background:var(--accent)!important;color:var(--on)!important;border-color:var(--accent)!important;font-weight:700}
+.go{margin:6px 6px 0 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#1b1c3d;color:#f1f2ff;padding:14px;border-radius:10px;font-size:.98rem}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:700}
+.right{background:#166534!important;color:#fff!important}.wrong{background:#991b1b!important;color:#fff!important}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;justify-content:center;background:var(--card);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;max-width:220px}
+.js #reference{display:none}
+footer{margin-top:40px;color:var(--dim);font-size:.85rem}
+details p{white-space:pre-line}
+</style>
+</head>
+<body>
+<main>
+<h1>Lawrence's Code Quest</h1>
+<div id="app" aria-live="polite"><p><strong>Quizzes need JavaScript. Open this page in Chrome to use them.</strong></p></div>
+<section id="reference"><h2>Coding language notes</h2><p>Tap a language, then a heading.</p><details><summary>Python</summary><p>The language I am learning first: clear to read and good for beginners.</p><details><summary>What it is</summary><p>A readable, general-purpose language used for websites, data, automation and more. Files end in .py.</p><pre>print(&quot;Hello, Kenya&quot;)</pre></details><details><summary>Variables and types</summary><p>A variable is a name for a value. Main types: int (whole), float (decimal), str (text), bool (True/False). Names can&#x27;t start with a digit or contain spaces, and capitals matter.</p><pre>age = 19
+price = 49.5
+name = &quot;Amina&quot;
+is_student = True
+print(type(age))</pre></details><details><summary>Input and conversion</summary><p>input() always returns text, so convert it before doing maths. int(), float() and str() convert between types.</p><pre>year = int(input(&quot;Birth year: &quot;))
+print(&quot;Age:&quot;, 2027 - year)</pre></details><details><summary>Operators</summary><p>Maths: + - * / (decimal result), // (round down), % (remainder), ** (power). Compare: == != &lt; &gt; &lt;= &gt;=. Logic: and, or, not. Shortcuts: += -=.</p><pre>print(7 / 2)   # 3.5
+print(7 // 2)  # 3
+print(7 % 2)   # 1</pre></details><details><summary>Strings</summary><p>Text in quotes. Indexing starts at 0 and -1 is the last character. A slice stops before the end number. f-strings put values inside text.</p><pre>word = &quot;Python&quot;
+print(word[0])      # P
+print(word[0:3])    # Pyt
+print(word.upper()) # PYTHON
+print(f&quot;{word} has {len(word)} letters&quot;)</pre></details><details><summary>Decisions</summary><p>Python checks each condition from the top and runs only the first true block. Indentation marks the block.</p><pre>marks = 65
+if marks &gt;= 70:
+    print(&quot;A&quot;)
+elif marks &gt;= 60:
+    print(&quot;B&quot;)
+else:
+    print(&quot;Keep going&quot;)</pre></details><details><summary>for loops</summary><p>Repeats for each item. range(start, stop, step) stops before stop.</p><pre>for i in range(1, 6):
+    print(i)        # 1 to 5</pre></details><details><summary>while loops</summary><p>Repeats while a condition is true. Change something inside, or it never ends. break leaves the loop; continue skips to the next round.</p><pre>n = 3
+while n &gt; 0:
+    print(n)
+    n -= 1</pre></details><details><summary>Lists (next step)</summary><p>An ordered, changeable collection. Useful methods: append, remove, pop, sort.</p><pre>marks = [70, 55, 82]
+marks.append(90)
+marks.sort()
+print(marks)        # [55, 70, 82, 90]</pre></details><details><summary>Functions (next step)</summary><p>Reusable blocks of code. return sends a value back; without it you get None.</p><pre>def add(a, b):
+    return a + b
+
+print(add(2, 3))    # 5</pre></details><details><summary>Dictionaries (next step)</summary><p>Stores key and value pairs.</p><pre>student = {&quot;name&quot;: &quot;Brian&quot;, &quot;year&quot;: 1}
+print(student[&quot;name&quot;])</pre></details><details><summary>Common errors</summary><p>SyntaxError: a typo such as a missing colon. IndentationError: wrong spacing. NameError: a name not defined. TypeError: mixing types. IndexError: position out of range. Read the last line of the error first.</p><pre>age = 19
+print(&quot;Age: &quot; + str(age))  # str() avoids TypeError</pre></details></details><details><summary>HTML</summary><p>The structure of every web page.</p><details><summary>What it is</summary><p>HTML describes the structure and content of a page using elements. Most have an opening and closing tag.</p><pre>&lt;p&gt;This is a paragraph.&lt;/p&gt;</pre></details><details><summary>Page skeleton</summary><p>head holds information about the page; body holds what people see.</p><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;My page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></details><details><summary>Text</summary><p>h1 to h6 are headings (h1 biggest). p is a paragraph, strong is important text, em is emphasis, br is a line break.</p><pre>&lt;h2&gt;About me&lt;/h2&gt;
+&lt;p&gt;I study &lt;strong&gt;BBIT&lt;/strong&gt;.&lt;/p&gt;</pre></details><details><summary>Links and images</summary><p>href is where a link goes. src is the image file and alt describes it.</p><pre>&lt;a href=&quot;about.html&quot;&gt;About&lt;/a&gt;
+&lt;img src=&quot;me.jpg&quot; alt=&quot;My photo&quot;&gt;</pre></details><details><summary>Lists</summary><p>ul is bulleted, ol is numbered, li is each item.</p><pre>&lt;ol&gt;
+  &lt;li&gt;Learn&lt;/li&gt;
+  &lt;li&gt;Practise&lt;/li&gt;
+&lt;/ol&gt;</pre></details><details><summary>Tables</summary><p>tr is a row, th a header cell, td a normal cell.</p><pre>&lt;table&gt;
+  &lt;tr&gt;&lt;th&gt;Unit&lt;/th&gt;&lt;th&gt;Mark&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Python&lt;/td&gt;&lt;td&gt;70&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</pre></details><details><summary>Forms</summary><p>Collect input. A label tells people what to type.</p><pre>&lt;form&gt;
+  &lt;label for=&quot;n&quot;&gt;Name&lt;/label&gt;
+  &lt;input id=&quot;n&quot; type=&quot;text&quot;&gt;
+  &lt;button&gt;Send&lt;/button&gt;
+&lt;/form&gt;</pre></details><details><summary>Layout and attributes</summary><p>header, nav, main, section and footer give meaning to areas. div is a general box. class can be reused; an id must be unique.</p><pre>&lt;main&gt;
+  &lt;section class=&quot;card&quot; id=&quot;intro&quot;&gt;...&lt;/section&gt;
+&lt;/main&gt;</pre></details></details><details><summary>CSS</summary><p>The colours, spacing and layout.</p><details><summary>What it is</summary><p>CSS controls how HTML looks. A rule is a selector plus property: value pairs.</p><pre>p {
+  color: navy;
+  font-size: 18px;
+}</pre></details><details><summary>Adding CSS</summary><p>Best is a separate file linked in the head. You can also use a style element or a style attribute.</p><pre>&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;</pre></details><details><summary>Selectors</summary><p>p selects elements, .card a class, #top an id, nav a links inside nav, a:hover a link being pointed at.</p><pre>.card { background: white; }
+#top { color: red; }
+a:hover { color: orange; }</pre></details><details><summary>Which rule wins</summary><p>An id beats a class, and a class beats an element. If equal, the later rule wins.</p><pre>p { color: blue; }
+p { color: green; }  /* green wins */</pre></details><details><summary>Box model</summary><p>From inside out: content, padding, border, margin. border-box keeps padding and border inside the width.</p><pre>* { box-sizing: border-box; }
+.card {
+  width: 300px;
+  padding: 16px;
+  border: 1px solid gray;
+  margin: 10px;
+}</pre></details><details><summary>Text and colour</summary><p>Colours can be names or hex codes.</p><pre>h1 {
+  color: #ffb000;
+  font-family: sans-serif;
+  font-weight: bold;
+  text-align: center;
+}</pre></details><details><summary>Flexbox</summary><p>Lines items up in a row or column. justify-content works along that direction, align-items across it.</p><pre>.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}</pre></details><details><summary>Responsive design</summary><p>A media query applies rules on certain screen sizes. rem scales with the root font size.</p><pre>@media (max-width: 600px) {
+  .row { flex-direction: column; }
+}</pre></details></details><details><summary>JavaScript</summary><p>What makes a page respond to you.</p><details><summary>What it is</summary><p>The language that makes web pages interactive.</p><pre>&lt;script src=&quot;app.js&quot;&gt;&lt;/script&gt;</pre></details><details><summary>Variables</summary><p>const can&#x27;t be reassigned; let can. Avoid var while learning.</p><pre>const name = &quot;Wanjiru&quot;;
+let score = 0;
+score += 1;</pre></details><details><summary>Types</summary><p>string, number, boolean, undefined, null and object (arrays are objects). + joins text; - converts text to a number. Prefer === over ==.</p><pre>console.log(&quot;5&quot; + 3);  // &quot;53&quot;
+console.log(&quot;5&quot; - 3);  // 2
+console.log(5 === &quot;5&quot;); // false</pre></details><details><summary>Decisions</summary><p>Same idea as Python, with brackets and braces.</p><pre>if (score &gt;= 70) {
+  console.log(&quot;A&quot;);
+} else if (score &gt;= 60) {
+  console.log(&quot;B&quot;);
+} else {
+  console.log(&quot;Keep going&quot;);
+}</pre></details><details><summary>Loops</summary><p>A for loop has a start, a condition and a step.</p><pre>for (let i = 0; i &lt; 3; i++) {
+  console.log(i);  // 0 1 2
+}</pre></details><details><summary>Functions</summary><p>Two common styles.</p><pre>function add(a, b) {
+  return a + b;
+}
+const double = n =&gt; n * 2;</pre></details><details><summary>Arrays and objects</summary><p>Arrays start at index 0. Objects hold named values.</p><pre>const marks = [70, 55];
+marks.push(90);
+const student = { name: &quot;Otieno&quot;, year: 1 };
+console.log(student.name);</pre></details><details><summary>Changing the page</summary><p>Find an element, then change it or listen for events.</p><pre>const btn = document.getElementById(&quot;go&quot;);
+btn.addEventListener(&quot;click&quot;, () =&gt; {
+  btn.textContent = &quot;Clicked!&quot;;
+});</pre></details></details><details><summary>Git &amp; GitHub</summary><p>Saving versions of my work and putting it online.</p><details><summary>What they are</summary><p>Git tracks versions of your files. GitHub stores Git repositories online.</p><pre>git --version</pre></details><details><summary>First-time setup</summary><p>Tell Git who you are, once per computer.</p><pre>git config --global user.name &quot;Your Name&quot;
+git config --global user.email &quot;you@example.com&quot;</pre></details><details><summary>Start or copy a project</summary><p>init starts a new repository; clone copies an existing one.</p><pre>git init
+git clone https://github.com/user/repo.git</pre></details><details><summary>Daily routine</summary><p>Edit, check, stage, commit, push.</p><pre>git status
+git add .
+git commit -m &quot;Add notes page&quot;
+git push</pre></details><details><summary>History and updates</summary><p>log shows past commits; diff shows unstaged changes; pull brings down new work.</p><pre>git log --oneline
+git diff
+git pull</pre></details><details><summary>Branches</summary><p>Try ideas without affecting main, then merge them in.</p><pre>git switch -c new-design
+# edit and commit
+git switch main
+git merge new-design</pre></details><details><summary>README and .gitignore</summary><p>README.md explains your project. .gitignore lists files Git should skip. Never upload passwords or keys.</p><pre># .gitignore
+.env
+__pycache__/</pre></details><details><summary>GitHub Pages</summary><p>Hosts a static site free from a public repository. Turn it on under Settings, then Pages. The home file is index.html.</p><pre>https://username.github.io/repository-name/</pre></details></details></section>
+<footer>Built by Lawrence.</footer>
+</main>
+<script>
+const DATA = [{"name": "Python", "blurb": "The language I am learning first: clear to read and good for beginners.", "qs": [{"q": "What does print(7 // 2) show?", "o": ["3", "3.5", "4", "1"], "w": "// divides and rounds down."}, {"q": "What does print(7 % 2) show?", "o": ["1", "3", "0", "3.5"], "w": "% gives the remainder."}, {"q": "What does print(2 ** 3) show?", "o": ["8", "6", "9", "5"], "w": "** means \"to the power of\"."}, {"q": "What type is 3.0?", "o": ["float", "int", "str", "bool"], "w": "A number with a decimal point is a float."}, {"q": "What type does input() return?", "o": ["str", "int", "float", "It depends on what is typed"], "w": "input() always gives text. Convert it with int() or float()."}, {"q": "Which is a valid variable name?", "o": ["my_score", "2score", "my-score", "class"], "w": "Names cannot start with a digit, contain a hyphen or be a keyword."}, {"q": "What does print(\"Hi\" * 3) show?", "o": ["HiHiHi", "Hi 3", "Hi Hi Hi", "An error"], "w": "Multiplying a string repeats it."}, {"q": "What does print(\"5\" + \"3\") show?", "o": ["53", "8", "5 3", "An error"], "w": "+ joins strings."}, {"q": "What does len(\"code\") return?", "o": ["4", "3", "5", "An error"], "w": "len counts the characters."}, {"q": "What does \"Python\"[0] give?", "o": ["P", "y", "n", "An error"], "w": "Indexing starts at 0."}, {"q": "What does \"Python\"[-1] give?", "o": ["n", "P", "o", "An error"], "w": "-1 is the last character."}, {"q": "Which symbol starts a comment?", "o": ["#", "//", "\u003c!--", "**"], "w": "Python ignores everything after # on that line."}, {"q": "Which checks whether two values are equal?", "o": ["==", "=", "===", "!"], "w": "= assigns, == compares."}, {"q": "What does print(10 > 3 and 2 > 5) show?", "o": ["False", "True", "None", "An error"], "w": "and needs both sides to be true."}, {"q": "What does print(not False) show?", "o": ["True", "False", "None", "0"], "w": "not flips a boolean."}, {"q": "Which keyword means \"otherwise, if\"?", "o": ["elif", "else if", "elseif", "then"], "w": "Python uses elif."}, {"q": "What marks the code inside an if block?", "o": ["Indentation", "Curly brackets", "Semicolons", "The word end"], "w": "Indented lines belong to the block."}, {"q": "What numbers does range(3) produce?", "o": ["0, 1, 2", "1, 2, 3", "0, 1, 2, 3", "3 only"], "w": "range stops before the end value."}, {"q": "What numbers does range(2, 8, 2) produce?", "o": ["2, 4, 6", "2, 4, 6, 8", "2, 8", "4, 6, 8"], "w": "Start at 2, step by 2, stop before 8."}, {"q": "What does break do in a loop?", "o": ["Leaves the loop", "Skips to the next round", "Stops the whole program", "Restarts the loop"], "w": "break ends the loop early."}, {"q": "What does continue do?", "o": ["Skips to the next round", "Leaves the loop", "Repeats the same round", "Ends the program"], "w": "continue jumps to the next iteration."}, {"q": "When does a while loop stop?", "o": ["When its condition becomes false", "After 10 rounds", "When its condition becomes true", "After one round"], "w": "It runs while the condition is true."}, {"q": "total = 0\nfor i in range(1, 4):\n    total += i\nprint(total)", "o": ["6", "10", "3", "4"], "w": "1 + 2 + 3 = 6."}, {"q": "How many times does this print?\nn = 5\nwhile n > 0:\n    print(n)\n    n -= 2", "o": ["3", "2", "5", "Forever"], "w": "It prints 5, 3 and 1."}, {"q": "Which creates a list?", "o": ["[1, 2, 3]", "(1, 2, 3)", "{1, 2, 3}", "\u003c1, 2, 3>"], "w": "Lists use square brackets."}, {"q": "Which adds an item to the end of a list?", "o": ["append()", "add()", "push()", "insert_end()"], "w": "Example: marks.append(70)."}, {"q": "Which keyword defines a function?", "o": ["def", "function", "func", "define"], "w": "Example: def greet():"}, {"q": "What does a function return without a return statement?", "o": ["None", "0", "False", "An empty string"], "w": "None is the default."}, {"q": "What does int(\"12\") + 1 give?", "o": ["13", "121", "\"121\"", "An error"], "w": "int() turns the text into a number."}, {"q": "What does print(f\"{2+3} marks\") show?", "o": ["5 marks", "{2+3} marks", "2+3 marks", "An error"], "w": "f-strings evaluate what is inside the braces."}], "notes": [["What it is", "A readable, general-purpose language used for websites, data, automation and more. Files end in .py.", "print(\"Hello, Kenya\")"], ["Variables and types", "A variable is a name for a value. Main types: int (whole), float (decimal), str (text), bool (True/False). Names can't start with a digit or contain spaces, and capitals matter.", "age = 19\nprice = 49.5\nname = \"Amina\"\nis_student = True\nprint(type(age))"], ["Input and conversion", "input() always returns text, so convert it before doing maths. int(), float() and str() convert between types.", "year = int(input(\"Birth year: \"))\nprint(\"Age:\", 2027 - year)"], ["Operators", "Maths: + - * / (decimal result), // (round down), % (remainder), ** (power). Compare: == != \u003c > \u003c= >=. Logic: and, or, not. Shortcuts: += -=.", "print(7 / 2)   # 3.5\nprint(7 // 2)  # 3\nprint(7 % 2)   # 1"], ["Strings", "Text in quotes. Indexing starts at 0 and -1 is the last character. A slice stops before the end number. f-strings put values inside text.", "word = \"Python\"\nprint(word[0])      # P\nprint(word[0:3])    # Pyt\nprint(word.upper()) # PYTHON\nprint(f\"{word} has {len(word)} letters\")"], ["Decisions", "Python checks each condition from the top and runs only the first true block. Indentation marks the block.", "marks = 65\nif marks >= 70:\n    print(\"A\")\nelif marks >= 60:\n    print(\"B\")\nelse:\n    print(\"Keep going\")"], ["for loops", "Repeats for each item. range(start, stop, step) stops before stop.", "for i in range(1, 6):\n    print(i)        # 1 to 5"], ["while loops", "Repeats while a condition is true. Change something inside, or it never ends. break leaves the loop; continue skips to the next round.", "n = 3\nwhile n > 0:\n    print(n)\n    n -= 1"], ["Lists (next step)", "An ordered, changeable collection. Useful methods: append, remove, pop, sort.", "marks = [70, 55, 82]\nmarks.append(90)\nmarks.sort()\nprint(marks)        # [55, 70, 82, 90]"], ["Functions (next step)", "Reusable blocks of code. return sends a value back; without it you get None.", "def add(a, b):\n    return a + b\n\nprint(add(2, 3))    # 5"], ["Dictionaries (next step)", "Stores key and value pairs.", "student = {\"name\": \"Brian\", \"year\": 1}\nprint(student[\"name\"])"], ["Common errors", "SyntaxError: a typo such as a missing colon. IndentationError: wrong spacing. NameError: a name not defined. TypeError: mixing types. IndexError: position out of range. Read the last line of the error first.", "age = 19\nprint(\"Age: \" + str(age))  # str() avoids TypeError"]]}, {"name": "HTML", "blurb": "The structure of every web page.", "qs": [{"q": "What does HTML stand for?", "o": ["HyperText Markup Language", "HighText Machine Language", "Hyper Transfer Markup Language", "Home Tool Markup Language"], "w": "It marks up the content of a page."}, {"q": "Which tag makes the largest heading?", "o": ["\u003ch1>", "\u003ch6>", "\u003chead>", "\u003cheading>"], "w": "h1 is the top level."}, {"q": "Which tag makes a paragraph?", "o": ["\u003cp>", "\u003cpara>", "\u003cpg>", "\u003ctext>"], "w": "p is for paragraph."}, {"q": "Which tag makes a link?", "o": ["\u003ca>", "\u003clink>", "\u003curl>", "\u003chref>"], "w": "Use \u003ca href=\"...\">."}, {"q": "Which attribute holds a link's address?", "o": ["href", "src", "link", "alt"], "w": "href is the destination."}, {"q": "Which tag shows an image?", "o": ["\u003cimg>", "\u003cimage>", "\u003cpic>", "\u003csrc>"], "w": "\u003cimg src=\"...\" alt=\"...\">"}, {"q": "What is the alt attribute for?", "o": ["Text describing an image", "The image size", "A link address", "The image colour"], "w": "Screen readers use it, and it shows if the image fails."}, {"q": "Which tag makes a numbered list?", "o": ["\u003col>", "\u003cul>", "\u003cli>", "\u003cnl>"], "w": "ol means ordered list."}, {"q": "Which tag is a list item?", "o": ["\u003cli>", "\u003cul>", "\u003citem>", "\u003col>"], "w": "li goes inside ul or ol."}, {"q": "Where does the visible content go?", "o": ["\u003cbody>", "\u003chead>", "\u003cmeta>", "\u003ctitle>"], "w": "head holds information about the page."}, {"q": "Where does the \u003ctitle> text appear?", "o": ["On the browser tab", "At the top of the page body", "In the footer", "Nowhere"], "w": "It names the tab."}, {"q": "Which tag makes a clickable button?", "o": ["\u003cbutton>", "\u003cclick>", "\u003cbtn>", "\u003cpress>"], "w": "Buttons are often used with JavaScript."}, {"q": "Which tag collects typed input?", "o": ["\u003cinput>", "\u003ctype>", "\u003centry>", "\u003cwrite>"], "w": "Its type attribute sets what kind."}, {"q": "What should the first line of a page be?", "o": ["\u003c!DOCTYPE html>", "\u003chtml5>", "\u003cstart>", "\u003c?html?>"], "w": "It tells the browser to use modern HTML."}, {"q": "Which tag starts a table row?", "o": ["\u003ctr>", "\u003ctd>", "\u003cth>", "\u003crow>"], "w": "td is a cell, th is a header cell."}], "notes": [["What it is", "HTML describes the structure and content of a page using elements. Most have an opening and closing tag.", "\u003cp>This is a paragraph.\u003c/p>"], ["Page skeleton", "head holds information about the page; body holds what people see.", "\u003c!DOCTYPE html>\n\u003chtml lang=\"en\">\n\u003chead>\n  \u003cmeta charset=\"utf-8\">\n  \u003ctitle>My page\u003c/title>\n\u003c/head>\n\u003cbody>\n  \u003ch1>Hello\u003c/h1>\n\u003c/body>\n\u003c/html>"], ["Text", "h1 to h6 are headings (h1 biggest). p is a paragraph, strong is important text, em is emphasis, br is a line break.", "\u003ch2>About me\u003c/h2>\n\u003cp>I study \u003cstrong>BBIT\u003c/strong>.\u003c/p>"], ["Links and images", "href is where a link goes. src is the image file and alt describes it.", "\u003ca href=\"about.html\">About\u003c/a>\n\u003cimg src=\"me.jpg\" alt=\"My photo\">"], ["Lists", "ul is bulleted, ol is numbered, li is each item.", "\u003col>\n  \u003cli>Learn\u003c/li>\n  \u003cli>Practise\u003c/li>\n\u003c/ol>"], ["Tables", "tr is a row, th a header cell, td a normal cell.", "\u003ctable>\n  \u003ctr>\u003cth>Unit\u003c/th>\u003cth>Mark\u003c/th>\u003c/tr>\n  \u003ctr>\u003ctd>Python\u003c/td>\u003ctd>70\u003c/td>\u003c/tr>\n\u003c/table>"], ["Forms", "Collect input. A label tells people what to type.", "\u003cform>\n  \u003clabel for=\"n\">Name\u003c/label>\n  \u003cinput id=\"n\" type=\"text\">\n  \u003cbutton>Send\u003c/button>\n\u003c/form>"], ["Layout and attributes", "header, nav, main, section and footer give meaning to areas. div is a general box. class can be reused; an id must be unique.", "\u003cmain>\n  \u003csection class=\"card\" id=\"intro\">...\u003c/section>\n\u003c/main>"]]}, {"name": "CSS", "blurb": "The colours, spacing and layout.", "qs": [{"q": "What does CSS stand for?", "o": ["Cascading Style Sheets", "Creative Style System", "Computer Styled Sections", "Colourful Style Sheets"], "w": "Later and more specific rules win."}, {"q": "Which property changes text colour?", "o": ["color", "font-color", "text-color", "foreground"], "w": "It uses the American spelling."}, {"q": "Which property changes the background colour?", "o": ["background-color", "bgcolor", "color-background", "fill"], "w": ""}, {"q": "How do you select class \"card\"?", "o": [".card", "#card", "card", "*card"], "w": "A dot selects a class."}, {"q": "How do you select id \"top\"?", "o": ["#top", ".top", "top", "@top"], "w": "A hash selects an id."}, {"q": "Which property sets text size?", "o": ["font-size", "text-size", "size", "font-height"], "w": ""}, {"q": "What is padding?", "o": ["Space inside the border", "Space outside the border", "The border thickness", "Space between letters"], "w": "Margin is outside, padding is inside."}, {"q": "What is margin?", "o": ["Space outside the border", "Space inside the border", "The text indent only", "The page width"], "w": ""}, {"q": "Which makes a flexible row layout?", "o": ["display: flex", "display: row", "layout: flex", "flex: on"], "w": "flex items sit in a row by default."}, {"q": "Which rounds corners?", "o": ["border-radius", "corner-radius", "border-round", "radius"], "w": ""}, {"q": "Which makes text bold?", "o": ["font-weight: bold", "text-style: bold", "font: heavy", "bold: true"], "w": ""}, {"q": "Which centres text?", "o": ["text-align: center", "align: center", "text-center: yes", "font-align: middle"], "w": ""}, {"q": "What is a media query used for?", "o": ["Adapting to screen size", "Playing videos", "Loading images", "Searching the page"], "w": "It makes designs responsive."}, {"q": "Which unit is relative to the root font size?", "o": ["rem", "px", "cm", "pt"], "w": "1rem equals the root font size."}, {"q": "Which tag links a CSS file?", "o": ["\u003clink>", "\u003ccss>", "\u003ca>", "\u003csrc>"], "w": "\u003clink rel=\"stylesheet\" href=\"style.css\">"}], "notes": [["What it is", "CSS controls how HTML looks. A rule is a selector plus property: value pairs.", "p {\n  color: navy;\n  font-size: 18px;\n}"], ["Adding CSS", "Best is a separate file linked in the head. You can also use a style element or a style attribute.", "\u003clink rel=\"stylesheet\" href=\"style.css\">"], ["Selectors", "p selects elements, .card a class, #top an id, nav a links inside nav, a:hover a link being pointed at.", ".card { background: white; }\n#top { color: red; }\na:hover { color: orange; }"], ["Which rule wins", "An id beats a class, and a class beats an element. If equal, the later rule wins.", "p { color: blue; }\np { color: green; }  /* green wins */"], ["Box model", "From inside out: content, padding, border, margin. border-box keeps padding and border inside the width.", "* { box-sizing: border-box; }\n.card {\n  width: 300px;\n  padding: 16px;\n  border: 1px solid gray;\n  margin: 10px;\n}"], ["Text and colour", "Colours can be names or hex codes.", "h1 {\n  color: #ffb000;\n  font-family: sans-serif;\n  font-weight: bold;\n  text-align: center;\n}"], ["Flexbox", "Lines items up in a row or column. justify-content works along that direction, align-items across it.", ".row {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 10px;\n}"], ["Responsive design", "A media query applies rules on certain screen sizes. rem scales with the root font size.", "@media (max-width: 600px) {\n  .row { flex-direction: column; }\n}"]]}, {"name": "JavaScript", "blurb": "What makes a page respond to you.", "qs": [{"q": "Which declares a value that cannot be reassigned?", "o": ["const", "let", "var", "fixed"], "w": "const blocks reassignment."}, {"q": "What does console.log() do?", "o": ["Writes to the developer console", "Shows a pop-up", "Saves a file", "Prints on paper"], "w": "Useful for debugging."}, {"q": "What does \"5\" + 3 give?", "o": ["\"53\"", "8", "53 as a number", "An error"], "w": "The number is turned into text."}, {"q": "What does \"5\" - 3 give?", "o": ["2", "\"53\"", "\"2\"", "An error"], "w": "- converts the text to a number."}, {"q": "Which compares value and type?", "o": ["===", "==", "=", "!="], "w": "=== is strict equality."}, {"q": "How do you start a comment on one line?", "o": ["//", "#", "\u003c!--", "**"], "w": ""}, {"q": "How do you define a function?", "o": ["function greet() {}", "def greet():", "func greet {}", "greet function() {}"], "w": ""}, {"q": "What is the first index of an array?", "o": ["0", "1", "-1", "It varies"], "w": ""}, {"q": "What does [1,2,3].length give?", "o": ["3", "2", "4", "undefined"], "w": ""}, {"q": "Which adds to the end of an array?", "o": ["push()", "append()", "add()", "pop()"], "w": "pop() removes the last item."}, {"q": "Which finds an element by its id?", "o": ["document.getElementById()", "document.findId()", "window.element()", "document.id()"], "w": ""}, {"q": "Which responds to a click?", "o": ["addEventListener(\"click\", fn)", "onPress(fn)", "listen.click(fn)", "click.then(fn)"], "w": ""}, {"q": "What does typeof \"hello\" give?", "o": ["\"string\"", "\"text\"", "\"str\"", "\"char\""], "w": ""}, {"q": "for (let i = 0; i \u003c 3; i++) runs how many times?", "o": ["3", "2", "4", "Forever"], "w": "i is 0, 1 and 2."}, {"q": "What is the value of a declared but unassigned variable?", "o": ["undefined", "0", "\"\"", "false"], "w": ""}], "notes": [["What it is", "The language that makes web pages interactive.", "\u003cscript src=\"app.js\">\u003c/script>"], ["Variables", "const can't be reassigned; let can. Avoid var while learning.", "const name = \"Wanjiru\";\nlet score = 0;\nscore += 1;"], ["Types", "string, number, boolean, undefined, null and object (arrays are objects). + joins text; - converts text to a number. Prefer === over ==.", "console.log(\"5\" + 3);  // \"53\"\nconsole.log(\"5\" - 3);  // 2\nconsole.log(5 === \"5\"); // false"], ["Decisions", "Same idea as Python, with brackets and braces.", "if (score >= 70) {\n  console.log(\"A\");\n} else if (score >= 60) {\n  console.log(\"B\");\n} else {\n  console.log(\"Keep going\");\n}"], ["Loops", "A for loop has a start, a condition and a step.", "for (let i = 0; i \u003c 3; i++) {\n  console.log(i);  // 0 1 2\n}"], ["Functions", "Two common styles.", "function add(a, b) {\n  return a + b;\n}\nconst double = n => n * 2;"], ["Arrays and objects", "Arrays start at index 0. Objects hold named values.", "const marks = [70, 55];\nmarks.push(90);\nconst student = { name: \"Otieno\", year: 1 };\nconsole.log(student.name);"], ["Changing the page", "Find an element, then change it or listen for events.", "const btn = document.getElementById(\"go\");\nbtn.addEventListener(\"click\", () => {\n  btn.textContent = \"Clicked!\";\n});"]]}, {"name": "Git & GitHub", "blurb": "Saving versions of my work and putting it online.", "qs": [{"q": "What is Git?", "o": ["A version control system", "A programming language", "A web browser", "A text editor"], "w": "It tracks changes to files."}, {"q": "What is GitHub?", "o": ["A website that hosts Git repositories", "The same program as Git", "A code editor", "A search engine"], "w": "Git is the tool, GitHub is the online host."}, {"q": "Which command starts a new repository?", "o": ["git init", "git start", "git new", "git create"], "w": ""}, {"q": "Which stages all changes?", "o": ["git add .", "git commit .", "git push .", "git save ."], "w": "Staging picks what goes in the next commit."}, {"q": "Which saves staged changes with a message?", "o": ["git commit -m \"message\"", "git save \"message\"", "git add -m \"message\"", "git push -m \"message\""], "w": ""}, {"q": "Which shows changed files?", "o": ["git status", "git list", "git show-files", "git check"], "w": ""}, {"q": "Which sends commits to GitHub?", "o": ["git push", "git pull", "git send", "git upload"], "w": ""}, {"q": "Which brings down new commits and merges them?", "o": ["git pull", "git push", "git get", "git clone"], "w": ""}, {"q": "Which copies a repository to your computer the first time?", "o": ["git clone", "git copy", "git pull", "git fork"], "w": ""}, {"q": "Which shows past commits?", "o": ["git log", "git history", "git past", "git status"], "w": ""}, {"q": "What is a branch?", "o": ["A separate line of work", "A copy of GitHub", "A deleted file", "A type of commit message"], "w": "You can experiment without touching main."}, {"q": "Which creates and switches to a new branch?", "o": ["git switch -c name", "git branch --go name", "git new name", "git move name"], "w": "git checkout -b name also works."}, {"q": "What is a README for?", "o": ["Explaining the project", "Storing passwords", "Running the code", "Listing commits"], "w": "It is the first thing visitors read."}, {"q": "What does GitHub Pages do?", "o": ["Hosts a static website", "Runs a database", "Writes code for you", "Compiles Java"], "w": "This site can be hosted with it."}, {"q": "Which file do Pages sites usually open first?", "o": ["index.html", "home.html", "main.css", "start.js"], "w": ""}], "notes": [["What they are", "Git tracks versions of your files. GitHub stores Git repositories online.", "git --version"], ["First-time setup", "Tell Git who you are, once per computer.", "git config --global user.name \"Your Name\"\ngit config --global user.email \"you@example.com\""], ["Start or copy a project", "init starts a new repository; clone copies an existing one.", "git init\ngit clone https://github.com/user/repo.git"], ["Daily routine", "Edit, check, stage, commit, push.", "git status\ngit add .\ngit commit -m \"Add notes page\"\ngit push"], ["History and updates", "log shows past commits; diff shows unstaged changes; pull brings down new work.", "git log --oneline\ngit diff\ngit pull"], ["Branches", "Try ideas without affecting main, then merge them in.", "git switch -c new-design\n# edit and commit\ngit switch main\ngit merge new-design"], ["README and .gitignore", "README.md explains your project. .gitignore lists files Git should skip. Never upload passwords or keys.", "# .gitignore\n.env\n__pycache__/"], ["GitHub Pages", "Hosts a static site free from a public repository. Turn it on under Settings, then Pages. The home file is index.html.", "https://username.github.io/repository-name/"]]}];
+const app = document.getElementById("app");
+let topic, queue, i, score, missed, endless, last;
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const P = a => a[R(0, a.length - 1)];
+const WORDS = ["code","quest","python","laptop","campus","kenya","data","loop","server","button","mouse","screen","logic","nairobi","student"];
+const NAMES = ["score","total","marks","price","age","count","level","points"];
+const CLS = ["card","menu","title","hero","note","banner","profile","footer","quiz","answer"];
+const COL = ["red","blue","green","orange","purple","teal","navy","gold","pink","gray"];
+function mk(q, right, wrongs, why) {
+  const o = [String(right)];
+  for (const x of wrongs) if (o.length < 4 && !o.includes(String(x))) o.push(String(x));
+  for (let k = 1; o.length < 4; k++) {
+    const x = String(typeof right === "number" ? right + k : "None of these (" + k + ")");
+    if (!o.includes(x)) o.push(x);
+  }
+  return { q, o, w: why };
+}
+const range = (a, b, s) => { const r = []; for (let x = a; x < b; x += s) r.push(x); return r; };
+const GEN = {
+  "Python": [
+    () => { const a = R(10, 99), b = R(2, 9), r = a % b, d = Math.floor(a / b);
+      return mk(`print(${a} // ${b})`, d, [d + 1, r, d - 1], `// divides and rounds down: ${d}.`); },
+    () => { const a = R(10, 99), b = R(2, 9), r = a % b;
+      return mk(`print(${a} % ${b})`, r, [Math.floor(a / b), r + 1, b], `% gives the remainder: ${r}.`); },
+    () => { const a = R(2, 20), b = R(2, 9), c = R(2, 9), v = a + b * c;
+      return mk(`print(${a} + ${b} * ${c})`, v, [(a + b) * c, a + b + c, a * b + c], "Multiplication happens before addition."); },
+    () => { const n = R(3, 12), v = n * (n + 1) / 2;
+      return mk(`total = 0\nfor i in range(1, ${n + 1}):\n    total += i\nprint(total)`, v, [v - n, v + n + 1, n], `It adds 1 up to ${n}.`); },
+    () => { const s = R(20, 60), d = R(3, 9); let n = s, c = 0; while (n > 0) { n -= d; c++; }
+      return mk(`n = ${s}\ncount = 0\nwhile n > 0:\n    n -= ${d}\n    count += 1\nprint(count)`, c, [c - 1, c + 1, s - d], `The loop runs ${c} times before n is 0 or less.`); },
+    () => { const a = R(0, 9), b = a + R(6, 20), s = R(2, 3), l = range(a, b, s), f = x => "[" + x.join(", ") + "]";
+      return mk(`print(list(range(${a}, ${b}, ${s})))`, f(l), [f([...l, l[l.length - 1] + s]), f(l.slice(1)), f(l.slice(0, -1))], "range stops before the end value."); },
+    () => { const w = P(WORDS), k = R(0, w.length - 1);
+      return mk(`word = "${w}"\nprint(word[${k}])`, w[k], [...shuffle([...new Set(w)]), "z", "x", "q"], "Indexing starts at 0."); },
+    () => { const l = [R(1, 30), R(31, 60), R(61, 90)], x = R(91, 120);
+      return mk(`nums = [${l.join(", ")}]\nnums.append(${x})\nprint(len(nums) + nums[1])`, 4 + l[1], [3 + l[1], 4 + l[0], 4 + l[2]], `len is 4 and nums[1] is ${l[1]}.`); }
+  ],
+  "HTML": [
+    () => { const t = P([["a link","a"],["a paragraph","p"],["a numbered list","ol"],["a bulleted list","ul"],["a list item","li"],["a table row","tr"],["a table cell","td"],["a button","button"],["an image","img"],["the biggest heading","h1"],["the smallest heading","h6"],["a form","form"]]);
+      return mk(`You are building the ${P(CLS)} section. Which tag makes ${t[0]}?`, `<${t[1]}>`, shuffle(["a","p","ol","ul","li","tr","td","button","img","h1","h6","form"].filter(x => x !== t[1])).map(x => `<${x}>`), `<${t[1]}> makes ${t[0]}.`); },
+    () => { const p = P(CLS), t = P(WORDS);
+      return mk(`Which makes a link showing "${t}" that opens ${p}.html?`, `<a href="${p}.html">${t}</a>`, [`<a src="${p}.html">${t}</a>`, `<link href="${p}.html">${t}</link>`, `<a href="${t}">${p}.html</a>`], "a uses href for the address; the text goes between the tags."); },
+    () => { const f = P(WORDS), d = P(CLS);
+      return mk(`Which shows ${f}.png with the description "${d} picture"?`, `<img src="${f}.png" alt="${d} picture">`, [`<img href="${f}.png" alt="${d} picture">`, `<image src="${f}.png">${d} picture</image>`, `<img alt="${f}.png" src="${d} picture">`], "img uses src for the file and alt for the description."); }
+  ],
+  "CSS": [
+    () => { const c = P(CLS), col = P(COL), p = P([["text colour","color"],["background colour","background-color"]]);
+      return mk(`Which sets the ${p[0]} of class "${c}" to ${col}?`, `.${c} { ${p[1]}: ${col}; }`, [`#${c} { ${p[1]}: ${col}; }`, `.${c} { ${p[1] === "color" ? "font-color" : "bgcolor"}: ${col}; }`, `${c} { ${p[1]} = ${col}; }`], `A dot selects a class; the property is ${p[1]}.`); },
+    () => { const w = R(10, 60) * 5, p = R(2, 30), b = R(1, 8), v = w + 2 * p + 2 * b;
+      return mk(`.box {\n  width: ${w}px;\n  padding: ${p}px;\n  border: ${b}px solid;\n}\nWith the default box-sizing, how wide is it on screen (px)?`, v, [w, w + p + b, w + 2 * p], `${w} + padding on both sides + border on both sides = ${v}.`); },
+    () => { const root = P([10, 16, 18, 20]), n = R(2, 6);
+      return mk(`html { font-size: ${root}px; }\nHow many pixels is ${n}rem?`, root * n, [root + n, n * 12, root * (n + 1)], `rem is relative to the root size: ${n} × ${root}.`); }
+  ],
+  "JavaScript": [
+    () => { const a = R(1, 50), b = R(1, 9);
+      return mk(`console.log("${a}" + ${b});`, `${a}${b}`, [a + b, a * b, "An error"], "+ with a string joins the two."); },
+    () => { const a = R(20, 90), b = R(1, 19);
+      return mk(`console.log("${a}" - ${b});`, a - b, [`${a}${b}`, a + b, "An error"], "- converts the string to a number."); },
+    () => { const s = R(1, 9), k = R(2, 6), n = R(2, 8), v = s + k * n;
+      return mk(`let x = ${s};\nfor (let i = 0; i < ${k}; i++) {\n  x += ${n};\n}\nconsole.log(x);`, v, [v - n, v + n, s + n], `${n} is added ${k} times.`); },
+    () => { const a = [R(1, 30), R(31, 60), R(61, 90)], x = R(91, 120);
+      return mk(`const a = [${a.join(", ")}];\na.push(${x});\nconsole.log(a[a.length - 1]);`, x, [a[2], a[0], 4], "push adds to the end."); }
+  ],
+  "Git & GitHub": [
+    () => { const n = P(CLS) + "-" + P(WORDS);
+      return mk(`Which creates a branch called ${n} and switches to it?`, `git switch -c ${n}`, [`git branch ${n}`, `git commit -c ${n}`, `git push ${n}`], "switch -c creates and switches. git branch only creates."); },
+    () => { const f = P(WORDS) + P([".py", ".html", ".css", ".js"]);
+      return mk(`You edited ${f}. Which stages only that file?`, `git add ${f}`, [`git commit ${f}.bak`, `git push ${f}`, `git stage-all ${f}`], "git add with a file name stages just that file."); },
+    () => { const m = P(["Add","Fix","Update","Remove"]) + " " + P(CLS) + " " + P(["page","button","layout","text"]);
+      return mk(`Your changes are staged. Which saves them with the message "${m}"?`, `git commit -m "${m}"`, [`git add -m "${m}"`, `git push -m "${m}"`, `git save "${m}"`], "commit -m records staged changes with a message."); },
+    () => { const u = P(NAMES) + R(1, 99), r = P(WORDS) + "-" + P(CLS), url = `https://github.com/${u}/${r}.git`;
+      return mk(`Which copies the repository ${u}/${r} to your computer?`, `git clone ${url}`, [`git pull ${u}`, `git copy ${url}`, `git init ${url}`], "clone downloads a repository for the first time."); }
+  ]
+};
+
+
+function el(tag, text, cls) {
+  const e = document.createElement(tag);
+  if (text !== undefined) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
+function shuffle(a) {
+  const c = a.slice();
+  for (let n = c.length - 1; n > 0; n--) {
+    const r = Math.floor(Math.random() * (n + 1));
+    [c[n], c[r]] = [c[r], c[n]];
+  }
+  return c;
+}
+function best(name, value) {
+  try {
+    const old = Number(localStorage.getItem("best-" + name) || 0);
+    if (value > old) localStorage.setItem("best-" + name, value);
+    return Math.max(old, value || 0);
+  } catch (e) { return value || 0; }
+}
+function button(text, action, cls) {
+  const b = el("button", text, cls);
+  b.addEventListener("click", action);
+  return b;
+}
+function home() {
+  document.getElementById("reference").hidden = false;
+  app.replaceChildren(el("h2", "Pick a topic"));
+  const list = el("div", undefined, "list");
+  DATA.forEach(t => {
+    const b = button(t.name, () => start(t, t.qs));
+    const top = best(t.name, 0);
+    b.append(el("small", t.blurb + " " + t.qs.length + " questions." + (top ? " Best: " + top + "%" : "")));
+    list.append(b, button("📖 " + t.name + " notes", () => notes(t), "go"), button("∞ Endless " + t.name, () => startEndless(t), "go"));
+  });
+  app.append(list);
+}
+function start(t, qs) {
+  endless = false; topic = t; queue = shuffle(qs); i = 0; score = 0; missed = [];
+  show();
+}
+function notes(t) {
+  document.getElementById("reference").hidden = true;
+  app.replaceChildren(button("All topics", home), el("h2", t.name + " notes"));
+  t.notes.forEach(n => {
+    const d = el("details");
+    d.append(el("summary", n[0]), el("p", n[1]), el("pre", n[2]));
+    app.append(d);
+  });
+  app.append(button("Test myself", () => start(t, t.qs), "go"), button("All topics", home, "go"));
+  window.scrollTo(0, 0);
+}
+function fresh() {
+  let item, k = 0;
+  do { item = P(GEN[topic.name])(); } while (item.q === last && ++k < 10);
+  last = item.q;
+  return item;
+}
+function startEndless(t) {
+  endless = true; topic = t; queue = []; i = 0; score = 0; missed = [];
+  queue.push(fresh());
+  show();
+}
+function show() {
+  document.getElementById("reference").hidden = true;
+  const item = queue[i];
+  app.replaceChildren(el("p", topic.name + " · Question " + (i + 1) + (endless ? " (endless)" : " of " + queue.length) + " · Score " + score), el("pre", item.q));
+  const list = el("div", undefined, "list");
+  const buttons = shuffle(item.o).map(option => {
+    const b = button(option, () => {
+      const ok = option === item.o[0];
+      buttons.forEach(x => { x.disabled = true; if (x.textContent === item.o[0]) x.classList.add("right"); });
+      if (ok) score++; else { b.classList.add("wrong"); missed.push(item); }
+      app.append(el("p", (ok ? "Correct. " : "Not quite. ") + item.w),
+        button(endless || i + 1 < queue.length ? "Next" : "See results", () => {
+        i++;
+        if (endless) queue.push(fresh());
+        i < queue.length ? show() : results();
+      }, "go"));
+    });
+    list.append(b);
+    return b;
+  });
+  app.append(list, button("All topics", home));
+}
+function results() {
+  const percent = Math.round(score / queue.length * 100);
+  if (queue.length === topic.qs.length) best(topic.name, percent);
+  app.replaceChildren(el("h2", "You scored " + score + " / " + queue.length + " (" + percent + "%)"));
+  if (missed.length) app.append(button("Retry the " + missed.length + " I missed", () => start(topic, missed), "go"));
+  app.append(button("Start again", () => start(topic, topic.qs), "go"), button("All topics", home, "go"));
+}
+
+document.documentElement.classList.add("js");
+const COLORS=["#3b7ddd","#e4572e","#9b4dca","#e0a100","#1f9d76"];
+const nav=el("nav"), tabs={};
+[["Home",()=>home()],["Notes",()=>notes(topic||DATA[0])],["Quiz",()=>quizMenu()]].forEach(([n,f])=>{tabs[n]=button(n,f);nav.append(tabs[n]);});
+document.body.append(nav);
+function mark(n){for(const k in tabs){tabs[k].classList.toggle("on",k===n);}window.scrollTo(0,0);}
+function cards(title,actions){
+  app.replaceChildren(el("h2",title));
+  DATA.forEach((t,k)=>{
+    const c=el("div",undefined,"topic"),r=el("div",undefined,"row"),top=best(t.name,0);
+    c.style.setProperty("--c",COLORS[k%COLORS.length]);
+    actions.forEach(([label,f])=>r.append(button(label,()=>f(t))));
+    c.append(el("h3",t.name),el("p",t.qs.length+" questions"+(top?", best score "+top+"%":"")),r);
+    app.append(c);
+  });
+}
+home=function(){mark("Home");cards("What are you learning today?",[["Read notes",notes],["Take quiz",t=>start(t,t.qs)],["Endless",startEndless]]);};
+function quizMenu(){mark("Quiz");cards("Choose a quiz",[["Take quiz",t=>start(t,t.qs)],["Endless",startEndless]]);}
+notes=function(t){
+  topic=t;mark("Notes");
+  const chips=el("div",undefined,"chips"),search=el("input"),box=el("div"),none=el("p","No notes match. Try a shorter word.");
+  DATA.forEach(x=>chips.append(button(x.name,()=>notes(x),x===t?"on":"")));
+  search.type="search";search.placeholder="Search "+t.name+" notes";search.setAttribute("aria-label",search.placeholder);
+  t.notes.forEach(n=>{const d=el("details");d.append(el("summary",n[0]),el("p",n[1]),el("pre",n[2]));box.append(d);});
+  none.hidden=true;
+  search.oninput=()=>{const q=search.value.trim().toLowerCase();let hits=0;
+    [...box.children].forEach(d=>{d.hidden=!d.textContent.toLowerCase().includes(q);if(!d.hidden)hits++;});none.hidden=hits>0;};
+  app.replaceChildren(chips,el("h2",t.name+" notes"),search,box,none,button("Test myself",()=>start(t,t.qs),"go"));
+  const a=chips.querySelector(".on");chips.scrollLeft=a.offsetLeft-chips.offsetLeft-20;
+};
+const oldShow=show;show=function(){oldShow();mark("Quiz");};
+let topic0;
+const DEFS=["Program: a set of instructions a computer carries out.\nCode: the text you write to make a program.\nInterpreter: the software that reads and runs Python code.\nSyntax: the spelling and punctuation rules of a language.\nValue: a piece of data, such as 5 or \"Amina\".\nVariable: a name that refers to a value.\nData type: the kind of value, which decides what you can do with it.\nString: text inside quotes.\nBoolean: a value that is True or False.\nOperator: a symbol that performs an action, such as + or ==.\nCondition: a question whose answer is True or False.\nLoop: code that repeats.\nFunction: a named, reusable block of code.\nArgument: a value you give a function.\nList: an ordered collection you can change.\nDictionary: a collection of key and value pairs.\nError: a problem that stops code from working as written.", "HTML: HyperText Markup Language, which describes page content.\nMarkup: labels that say what each piece of content is.\nTag: a label in angle brackets, such as <p>.\nElement: an opening tag, its content and its closing tag.\nAttribute: extra information in an opening tag, such as href.\nBrowser: the app that reads HTML and displays the page.\nHyperlink: clickable text or an image that goes somewhere.\nForm: a group of controls that collect input.\nSemantic tag: a tag whose name explains its purpose, such as <nav>.", "CSS: Cascading Style Sheets, which control appearance.\nRule: a selector followed by declarations.\nSelector: the part that picks which elements to style.\nProperty: what you change, such as color.\nValue: the setting you choose, such as red.\nDeclaration: one property and value pair.\nClass: a label that many elements can share.\nID: a label for one unique element.\nSpecificity: how the browser decides which selector wins.\nPadding: space inside the border.\nMargin: space outside the border.\nFlexbox: a layout system for rows or columns.\nMedia query: a rule used only when a screen matches a condition.", "JavaScript: a programming language that makes pages interactive.\nScript: a file or block of JavaScript code.\nStatement: one instruction.\nVariable: a name that stores a value.\nFunction: a named, reusable set of steps.\nParameter: a name for an input in a function definition.\nArray: an ordered list of values.\nObject: a collection of named values called properties.\nDOM: the browser's model of the page, which code can change.\nEvent: something that happens, such as a click.\nEvent listener: a function that waits for an event.\nConsole: the developer panel for messages and errors.", "Git: a tool that records the history of your files.\nGitHub: a website that hosts Git repositories.\nRepository: a project tracked by Git, including its history.\nCommit: a saved snapshot with a message.\nStaging area: the list of changes chosen for the next commit.\nBranch: a separate line of work.\nMerge: combining the work of two branches.\nRemote: a copy of the repository stored elsewhere.\nClone: a full copy of a repository on your computer.\nPush: send commits to a remote.\nPull: fetch new commits and merge them.\nTerminal: an app where you type commands."];const EXTRA=[["Python is popular because its code reads almost like English. Lines run one at a time, from top to bottom. Text after # is a comment, which Python ignores.", "You create a variable the first time you assign to it, and you do not declare its type. type() tells you what kind of value it holds. Choose names that explain the value, such as total_price.", "input() pauses the program until the user types and presses Enter. Even if they type 19, you receive the text \"19\". int(\"19\") makes it a number. int(\"nineteen\") causes a ValueError.", "An operator works on values. Python follows maths order: ** first, then multiply and divide, then add and subtract. Use brackets to make your meaning clear. One = assigns; two == compare.", "Each character has a position called an index. A slice such as word[0:3] takes positions 0, 1 and 2. Methods are actions belonging to a value: word.upper() returns a new string and leaves the original unchanged.", "if starts the check. elif, short for else if, is tried only when earlier checks were false. else catches everything left. Order matters, so test the highest mark first.", "A for loop takes one item at a time and puts it in the loop variable (i here). Each repeat is called an iteration. range(1, 6) gives 1, 2, 3, 4 and 5.", "Use while when you do not know how many repeats you need. The condition is checked before every round. A loop that never becomes false is an infinite loop; stop it with Ctrl+C.", "A list keeps items in order and can hold repeats. Positions start at 0. You can read, change, add and remove items, and use a for loop to visit each one.", "Defining a function with def only stores it. It runs when you call it by writing its name with brackets. return hands a value back to the caller and ends the function.", "A dictionary finds values by a key instead of a position, like looking up a word. Keys must be unique. Asking for a missing key causes a KeyError.", "SyntaxError: the code breaks a writing rule. IndentationError: spacing is wrong. NameError: an unknown name. TypeError: an operation does not suit the type. Errors are normal, so read them as clues."], ["HTML gives a page its structure and meaning. CSS adds style and JavaScript adds behaviour.", "<!DOCTYPE html> asks for modern standards mode. <html> wraps the page, <head> holds information about it, and <body> holds what visitors see.", "Headings run from <h1> (most important) to <h6>. Choose them by level of importance, not size. <p> marks a paragraph, <strong> marks importance and <em> marks emphasis.", "href is the destination of a link and src is the location of an image file. alt describes the image for people who cannot see it and appears if it fails to load.", "Use <ul> when order does not matter and <ol> when it does. Every item goes in <li>.", "Tables are for data with rows and columns. <tr> is a row, <th> a header cell and <td> a data cell. Do not use tables just to position things.", "A <label> tells people what an input is for. The type attribute changes the control, such as text, email or password. A form also needs somewhere to send or process its data.", "An id must be unique on a page, while a class can repeat. <div> is a block container and <span> an inline one; neither has meaning by itself."], ["CSS is separate from content, so one stylesheet can change the look of many pages. Cascading means several rules can apply and the browser resolves them.", "Inline CSS goes in a style attribute, internal CSS in a <style> element, and external CSS in a .css file. External is best for larger sites because pages can share it.", "p selects every paragraph, .note selects elements with that class, #top selects one id, and nav a selects links inside a nav.", "Among ordinary rules, inline styles beat id selectors, which beat classes, which beat element names. If two have equal specificity, the later one wins.", "By default, width sets only the content, so padding and border add to it. box-sizing: border-box includes them in the width.", "Colours can be names, hex codes such as #ff0000 or rgb() values. px is a fixed unit; rem scales with the root font size.", "display: flex goes on the parent and arranges its children. justify-content aligns along the main direction, align-items across it, and gap adds space between items.", "Responsive design means the page fits different screens. Include the viewport meta tag, use flexible widths and add media queries where the layout needs to change."], ["JavaScript runs in the browser and can also run on servers with Node.js. It is a different language from Java.", "A variable is created with let or const. A const cannot be reassigned, but the contents of a const array or object can still change.", "Main types include number, string, boolean, undefined, null and object. typeof shows the type. + joins when either side is a string.", "if runs a block when its condition is true. Prefer === over ==, because == converts types before comparing and can surprise you.", "A for loop has a start, a condition and a step. A while loop repeats while its condition holds. break leaves a loop early.", "A function runs only when called. Without return it gives back undefined. Arrow functions, written with =>, are a shorter form.", "Array positions start at 0 and length counts the items. An object uses names instead of positions: user.name reads the name property.", "Find an element, then change its textContent or style. Use textContent for user text, because innerHTML can run unsafe markup."], ["Git works on your own computer without internet. GitHub adds online storage and teamwork.", "You normally do this once per computer. The name and email are attached to every commit, and may be visible publicly.", "Use git init to start tracking a folder you already have. Use git clone to copy a project that already exists online. You rarely need both.", "Pull before you start so you have the latest work. Commit small, related changes with messages that say what changed.", "git log lists commits, newest first; press q to leave a long list. git diff shows changes you have not staged yet.", "A branch lets you experiment without disturbing main. Commit on the branch, switch back, then merge it. A conflict means Git needs you to choose between changes.", "A README explains what the project is and how to use it. .gitignore stops untracked files being added; it does not remove files already committed.", "GitHub Pages publishes static files (HTML, CSS and JavaScript) from a repository. It does not run server code. Anyone can view a public site."]];
+DATA.forEach((t,k)=>{t.notes.forEach((n,m)=>{if(EXTRA[k][m])n[1]+="\n\n"+EXTRA[k][m];});});
+const MORE=[[["Start here: run your first program", "A program is a list of instructions the computer follows from top to bottom. Install Python from python.org (on Android, an app such as Pydroid 3 works). Save the code as hello.py and press Run. print() shows whatever is inside the brackets. Text needs quotes; numbers do not.", "print(\"Hello!\")\nprint(5 + 2)    # 7\nprint(\"5 + 2\")  # 5 + 2"], ["Variables explained slowly", "Think of a variable as a labelled box. The = sign means 'put the value on the right into the box on the left'. You can replace what is inside at any time.", "score = 10\nscore = score + 5   # old value 10, plus 5\nprint(score)        # 15"], ["Indentation explained", "Python uses spaces to show which lines belong together. A line ending in a colon starts a block, and the lines inside it are indented by 4 spaces.", "age = 20\nif age >= 18:\n    print(\"Adult\")   # only if true\nprint(\"Done\")        # always runs"], ["Practice: a small program", "This joins input, conversion, a decision and a loop. Type it yourself, run it, then change the numbers and see what happens.", "marks = int(input(\"Marks: \"))\nif marks >= 50:\n    print(\"Pass\")\nelse:\n    print(\"Try again\")\nfor n in range(3):\n    print(\"Well done for practising\")"], ["How to read an error", "Read the last line first: it names the problem. Then look at the line number. NameError often means a spelling mistake. SyntaxError often means a missing quote, bracket or colon.", "prnt(\"Hi\")\n# NameError: prnt is not defined"]], [["Start here: make your first page", "HTML describes what is on a page. It is not a programming language: it labels content. Type the code in a text editor, save it as index.html and open it in a browser.", "<!DOCTYPE html>\n<h1>My first page<\/h1>\n<p>Hello!<\/p>"], ["Tags, elements and attributes", "Most elements have an opening tag, content and a closing tag with a slash. An attribute adds extra information inside the opening tag. A few, such as img and br, have no closing tag.", "<a href=\"https://example.com\">Visit<\/a>\n<img src=\"cat.jpg\" alt=\"A sleeping cat\">"], ["Nesting", "Elements can sit inside other elements. Close the inner one before the outer one.", "<ul>\n  <li><strong>Correct<\/strong> nesting<\/li>\n<\/ul>"], ["Meaningful layout tags", "header, nav, main, section and footer say what each part of a page is for. They help screen readers and make your code easier to read. Use div only when no better tag fits.", "<header><h1>Shop<\/h1><\/header>\n<main><p>Products<\/p><\/main>\n<footer>Contact us<\/footer>"], ["Practice: a profile page", "Build this, then add your own photo and a list of hobbies.", "<h1>About me<\/h1>\n<p>I am learning to code.<\/p>\n<ol>\n  <li>HTML<\/li>\n  <li>CSS<\/li>\n<\/ol>"]], [["Start here: what a rule looks like", "CSS controls how HTML looks. A rule has a selector (what to style) and declarations (property: value;) inside curly brackets. Put rules inside a style tag or a .css file.", "p {\n  color: blue;\n  font-size: 18px;\n}"], ["Classes for reuse", "Give elements a class in HTML, then style that class with a dot. Many elements can share one class.", "<p class=\"warning\">Careful!<\/p>\n\n.warning { color: red; }"], ["Box model in plain words", "Every element is a box. Content is in the middle, padding is breathing room around it, the border goes around that, and margin keeps other boxes away.", ".card {\n  padding: 16px;\n  border: 2px solid black;\n  margin: 12px;\n}"], ["Centring things", "text-align centres text. Flexbox can centre a box both across and down. The parent needs some height for the vertical centring to show.", ".parent {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  height: 200px;\n}"], ["When your style does not work", "Check for a missing semicolon or bracket, the dot before a class name, and the file name in your link tag. A more specific selector may also be overriding yours.", "<link rel=\"stylesheet\" href=\"style.css\">"]], [["Start here: your first script", "JavaScript makes pages respond to people. Put it in a script tag near the end of the body, then open the page. console.log() writes to the developer console, which is easiest to see on a computer.", "<script>\n  console.log(\"Hello!\");\n  alert(\"Welcome\");\n<\/script>"], ["let and const", "Use const for a name you will not reassign and let for one you will. Avoid var while learning.", "const name = \"Amina\";\nlet score = 0;\nscore = score + 1;"], ["Functions in plain words", "A function is a named set of steps. Parameters are the inputs, and return sends a result back.", "function add(a, b) {\n  return a + b;\n}\nconsole.log(add(2, 3)); // 5"], ["Practice: a click counter", "The script finds the button, then waits for clicks. Each click adds 1 and updates the text.", "<button id=\"btn\">Clicked 0<\/button>\n<script>\nlet n = 0;\nconst b = document.getElementById(\"btn\");\nb.addEventListener(\"click\", () => {\n  n++;\n  b.textContent = \"Clicked \" + n;\n});\n<\/script>"], ["When nothing happens", "Open the console and read the red message. Check spelling and capitals: getElementById has a small d at the end. Make sure the script comes after the element it uses.", "// wrong: getElementByID\n// right: getElementById"]], [["Start here: why use Git?", "Git saves snapshots of your project, so you can see what changed and go back. GitHub stores a copy online. A repository is a project folder that Git tracks. A commit is one saved snapshot.", "git --version   # is Git installed?"], ["The three steps in plain words", "You edit files. git add chooses which changes go into the next snapshot. git commit saves it. git push uploads it. Run these in a terminal opened inside your project folder.", "git status\ngit add index.html\ngit commit -m \"Add home page\"\ngit push"], ["First upload to GitHub", "Create an empty repository on GitHub, then run these in your project folder. Replace USERNAME and REPO with yours. Git must know your name and email before the first commit.", "git init\ngit add .\ngit commit -m \"First commit\"\ngit branch -M main\ngit remote add origin https://github.com/USERNAME/REPO.git\ngit push -u origin main"], ["Stay safe", "Never commit passwords or secret keys. List files Git should ignore in .gitignore. Run git status before adding so you know what will be saved.", "# .gitignore\n.env\nnode_modules/"]]];
+DATA.forEach((t,k)=>t.notes.unshift(...MORE[k]));
+let done=false;
+const baseShow=show;show=function(){done=false;baseShow();app.querySelector(".list").addEventListener("click",()=>done=true);};
+const baseMenu=quizMenu;quizMenu=function(){baseMenu();
+  if(typeof queue!=="undefined"&&queue&&i<queue.length)app.children[0].after(button("Resume "+topic.name+" quiz",()=>{
+    if(!done){show();return;}i++;if(endless)queue.push(fresh());i<queue.length?show():results();},"go"));};
+DATA.forEach((t,k)=>t.notes.splice(1,0,["Key definitions",DEFS[k],""]));
+const baseNotes=notes;notes=function(t){baseNotes(t);app.querySelectorAll("pre").forEach(p=>{if(!p.textContent)p.remove();});};
+const pools={};
+fresh=function(){
+  let item,k=0;
+  do{
+    let p=pools[topic.name];
+    if(!p||!p.length)p=pools[topic.name]=shuffle(topic.qs);
+    item=Math.random()<0.5?p.pop():P(GEN[topic.name])();
+  }while(item.q===last&&++k<10);
+  last=item.q;return item;
+};
+start=function(t){startEndless(t);};
+const baseCards=cards;cards=function(title,actions){
+  baseCards(title,actions.filter(a=>a[0]!=="Endless").map(a=>a[0]==="Take quiz"?["Start quiz",a[1]]:a));
+  app.querySelectorAll(".topic p").forEach(p=>p.textContent="Endless questions");
+};
+let quizTopic;
+const show2=show;show=function(){quizTopic=topic;show2();};
+const menu2=quizMenu;quizMenu=function(){if(quizTopic)topic=quizTopic;menu2();};
+home();
+</script>
+</body>
+</html>
